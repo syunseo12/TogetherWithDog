@@ -1,0 +1,80 @@
+<template id="main-1">
+  <main>
+    <section class="home-hero" aria-labelledby="hero-title">
+      <div class="hero-lockup">
+        <h1 id="hero-title" class="hero-type">
+          <span class="sr-only">Together with Dog</span>
+          <!--slot:0-->
+        </h1>
+      </div>
+      <div role="img" data-bind="1">
+        <div class="parade-track" aria-hidden="true">
+          <!--slot:2-->
+        </div>
+      </div>
+    </section>
+    <div class="story-area">
+      <div class="hero-bottom">
+        <a href="#our-story">사이트 안내 </a>
+        <button class="parade-toggle" data-bind="3">
+          <!--slot:4-->
+          <span>
+            <!--slot:5-->
+          </span>
+        </button>
+      </div>
+      <div class="bone-divider" aria-hidden="true">
+        <svg viewBox="0 0 1200 98" preserveAspectRatio="none">
+          <path d="M0 72C0 44 20 12 63 12c45 0 63 68 116 68h842c53 0 71-68 116-68 43 0 63 32 63 60" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+        </svg>
+      </div>
+      <section id="our-story" aria-label="사이트 안내" data-bind="6">
+        <div class="story-layout">
+          <div class="chapter-list" role="tablist" aria-label="함께하개 소개">
+            <!--slot:7-->
+          </div>
+          <div class="story-panel" id="chapter-panel" role="tabpanel" tabindex="0" data-bind="8">
+            <div class="story-copy" data-bind="9">
+              <h2>
+                <!--slot:10-->
+              </h2>
+              <p>
+                <!--slot:11-->
+              </p>
+              <button class="story-cta" data-bind="12">
+                <!--slot:13-->
+              </button>
+            </div>
+            <div class="story-illustration">
+              <!--slot:14-->
+              <div class="illustration-ground"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!--slot:15-->
+    </div>
+  </main>
+</template>
+
+<template id="div-2">
+  <div class="parade-group" data-bind="0">
+    <!--slot:1-->
+  </div>
+</template>
+
+<template id="div-3">
+  <div data-bind="0">
+    <div class="parade-hop">
+      <!--slot:1-->
+    </div>
+  </div>
+</template>
+
+<template id="button-4">
+  <button role="tab" aria-controls="chapter-panel" data-bind="0">
+    <span>
+      <!--slot:1-->
+    </span>
+  </button>
+</template>

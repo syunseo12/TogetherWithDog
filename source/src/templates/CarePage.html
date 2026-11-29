@@ -1,0 +1,73 @@
+<template id="main-1">
+  <main class="care-layout">
+    <header class="care-heading">
+      <h1>우리 강아지, <span>건강하게</span> 돌봐요</h1>
+      <p>강아지 그림이나 버튼에서 부위를 선택하세요. 목줄을 누르면 동물병원을 찾을 수 있어요.</p>
+    </header>
+    <div class="care-grid">
+      <div class="care-picker">
+        <!--slot:0-->
+        <div class="care-choices" role="group" aria-label="부위와 동물병원 선택">
+          <!--slot:1-->
+          <button type="button" class="care-vet-choice" aria-controls="care-results" data-bind="2"><!--slot:3--> 동물병원 찾기</button>
+        </div>
+      </div>
+      <div id="care-results" class="care-results" role="region" tabindex="0" data-bind="4">
+        <!--slot:5-->
+      </div>
+    </div>
+  </main>
+</template>
+
+<template id="button-2">
+  <button type="button" aria-controls="care-results" data-bind="0"><span aria-hidden="true">
+      <!--slot:1-->
+    </span><!--slot:2--><!--slot:3--></button>
+</template>
+
+<template id="div-3">
+  <div class="space-y-3" data-bind="0">
+    <!--slot:1-->
+    <!--slot:2-->
+  </div>
+</template>
+
+<template id="div-4">
+  <div class="care-empty">
+    <!--slot:0-->
+    <h2>어디가 궁금한가요?</h2>
+    <p>부위를 선택하면 질병, 세척법, 행동 반응과 관련 경험담을 볼 수 있어요.</p>
+  </div>
+</template>
+
+<template id="section-5">
+  <section class="project-card space-y-3" data-bind="0">
+    <h3><!--slot:1--> 관련 경험담</h3>
+    <!--slot:2-->
+    <button class="project-action" data-bind="3">소통하개에서 관련 글 보기</button>
+  </section>
+</template>
+
+<template id="p-6">
+  <p role="status">경험담을 불러오는 중이에요.</p>
+</template>
+
+<template id="p-7">
+  <p>
+    <!--slot:0-->
+  </p>
+</template>
+
+<template id="ul-8">
+  <ul class="space-y-2">
+    <!--slot:0-->
+  </ul>
+</template>
+
+<template id="li-9">
+  <li data-bind="0">
+    <button class="text-left underline line-clamp-2 break-all" data-bind="1">
+      <!--slot:2-->
+    </button>
+  </li>
+</template>

@@ -1,0 +1,47 @@
+<template id="div-1">
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <button class="brand" aria-label="함께하개 홈" data-bind="0">
+          <!--slot:1-->
+          <span>함께하개</span>
+        </button>
+        <nav class="bookmark-nav" aria-label="주 메뉴">
+          <!--slot:2-->
+        </nav>
+      </div>
+      <!--slot:3-->
+    </header>
+    <div id="page-content" data-bind="4">
+      <!--slot:5-->
+      <!--slot:6-->
+      <!--slot:7-->
+      <!--slot:8-->
+      <!--slot:9-->
+    </div>
+    <footer class="site-footer">
+      <div>
+        <span>함께하개</span>
+      </div>
+      <p>견주와 예비 견주를 위한 정보 교환 공간</p>
+    </footer>
+  </div>
+</template>
+
+<template id="button-2">
+  <button data-bind="0">
+    <span class="bookmark-label">
+      <!--slot:1-->
+    </span>
+  </button>
+</template>
+
+<template id="div-3">
+  <div class="user-bar">
+    <!--slot:0-->
+    <span>
+      <!--slot:1-->
+    </span>
+    <button data-bind="2"><!--slot:3--> 로그아웃</button>
+  </div>
+</template>

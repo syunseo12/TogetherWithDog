@@ -1,0 +1,153 @@
+<template id="li-1">
+  <li data-bind="0">
+    <a target="_blank" rel="noopener noreferrer" data-bind="1">
+      <div class="notice-photo">
+        <!--slot:2-->
+      </div>
+      <div class="notice-copy">
+        <span class="project-tag">
+          <!--slot:3-->
+        </span>
+        <h3>
+          <!--slot:4-->
+        </h3>
+        <p>
+          <!--slot:5-->
+        </p>
+        <p>
+          <!--slot:6-->
+          <!--slot:7-->
+        </p>
+        <!--slot:8-->
+        <!--slot:9-->
+        <!--slot:10-->
+        <!--slot:11-->
+      </div>
+    </a>
+  </li>
+</template>
+
+<template id="img-2">
+  <img loading="lazy" data-bind="0">
+</template>
+
+<template id="span-3">
+  <span><!--slot:0-->공고 사진을 불러올 수 없어요</span>
+</template>
+
+<template id="p-4">
+  <p class="text-sm">공고번호 <!--slot:0--></p>
+</template>
+
+<template id="p-5">
+  <p class="text-sm">발견 장소 <!--slot:0--></p>
+</template>
+
+<template id="p-6">
+  <p class="text-sm">특징 <!--slot:0--></p>
+</template>
+
+<template id="p-7">
+  <p class="text-sm">공고 종료일 <!--slot:0--></p>
+</template>
+
+<template id="section-8">
+  <section id="adoption-listings" class="adoption-section" aria-labelledby="notices-title">
+    <div class="notice-header">
+      <div>
+        <h2 id="notices-title">
+          <!--slot:0-->
+        </h2>
+        <p>공고 기간이 남은 보호견을 살펴보세요. 입양 가능 여부는 보호센터에 확인해 주세요.</p>
+      </div>
+      <form class="notice-region" data-bind="1">
+        <label for="adoption-region">지역별 찾기</label>
+        <div class="region-field">
+          <select class="project-control" id="adoption-region" data-bind="2">
+            <option value="">전국</option>
+            <!--slot:3-->
+          </select>
+          <button class="project-action">조회</button>
+        </div>
+      </form>
+    </div>
+    <!--slot:8-->
+    <!--slot:4-->
+    <!--slot:5-->
+    <!--slot:6-->
+    <p class="text-sm">
+      <a class="underline" target="_blank" rel="noreferrer" data-bind="7">공고 출처 · 국가동물보호정보시스템</a>
+    </p>
+  </section>
+</template>
+
+<template id="option-9">
+  <option data-bind="0">
+    <!--slot:1-->
+  </option>
+</template>
+
+<template id="div-10">
+  <div class="notice-controls">
+    <button type="button" aria-label="이전 보호견 보기" data-bind="0">
+      <!--slot:1-->
+    </button>
+    <button type="button" aria-label="다음 보호견 보기" data-bind="2">
+      <!--slot:3-->
+    </button>
+  </div>
+</template>
+
+<template id="p-11">
+  <p class="notice-status text-sm" role="status"><!--slot:0--> 확인한 공고<!--slot:1--><!--slot:2--></p>
+</template>
+
+<template id="button-12">
+  <button type="button" class="underline" data-bind="0">다시 조회</button>
+</template>
+
+<template id="div-13">
+  <div class="project-card notice-status" role="status">
+    <p>공고를 불러오지 못했어요. 다시 조회하거나 원본 사이트에서 확인해 주세요.</p>
+    <div class="flex flex-wrap gap-2 mt-3">
+      <button class="project-action" data-bind="0">다시 조회</button>
+      <a class="project-action" target="_blank" rel="noreferrer" data-bind="1">공식 입양대상 동물 보기</a>
+    </div>
+  </div>
+</template>
+
+<template id="p-14">
+  <p class="project-card notice-status" role="status">보호견 공고를 불러오는 중이에요.</p>
+</template>
+
+<template id="ul-15">
+  <ul class="notice-rail" aria-label="보호견 공고" tabindex="0" data-bind="0">
+    <!--slot:1-->
+  </ul>
+</template>
+
+<template id="p-16">
+  <p class="project-card notice-status" role="status">이 지역에 공고 기간이 남은 보호견이 없어요. 다른 지역을 선택해 보세요.</p>
+</template>
+
+<template id="section-17">
+  <section class="adoption-links" aria-label="입양 준비 가이드 및 보호센터 문의">
+    <!--slot:0-->
+    <article id="shelter-contact" class="project-card">
+      <h3>보호센터에 문의하기</h3>
+      <p>관심 있는 보호견의 공고번호를 적어두고 공고 상세의 연락처로 문의하세요. 센터마다 절차가 달라요.</p>
+      <ul class="adoption-contact-questions">
+        <li>지금 입양 신청이 가능한가요?</li>
+        <li>건강 기록과 평소 생활 습관을 알려주실 수 있나요?</li>
+        <li>가족이나 기존 반려동물과 만남을 진행할 수 있나요?</li>
+        <li>방문 예약, 신청 서류, 교육은 어떻게 진행되나요?</li>
+        <li>인계 날짜와 입양 후 문의 방법은 어떻게 되나요?</li>
+      </ul>
+      <a class="project-action" target="_blank" rel="noreferrer" data-bind="1">공식 목록에서 보호센터 확인</a>
+    </article>
+  </section>
+</template>
+
+<template id="snapshot-note">
+  <p class="text-sm">배포 시점에 저장한 공식 공고입니다. 실시간 공고는 <a class="underline" href="https://www.animal.go.kr/front/awtis/public/publicList.do?menuNo=1000000055" target="_blank" rel="noreferrer">국가동물보호정보시스템</a>에서 확인하세요.</p>
+</template>

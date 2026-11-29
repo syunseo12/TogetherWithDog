@@ -1,0 +1,42 @@
+<template id="main-1">
+  <main class="home-extras adoption-page">
+    <header class="adoption-intro">
+      <h1>입양하개</h1>
+      <p>가족을 기다리는 보호견을 만나고, 함께 살 준비부터 첫 주 계획까지 차근차근 확인해 보세요.</p>
+      <nav aria-label="입양하개 바로가기">
+        <a class="project-action" href="#adoption-listings">보호견 공고</a>
+        <a class="project-action" href="#adoption">준비 체크리스트</a>
+        <a class="project-action" href="#shelter-contact">보호센터 문의</a>
+      </nav>
+    </header>
+    <!--slot:0-->
+  </main>
+</template>
+
+<template id="article-2">
+  <article id="adoption" class="project-card" aria-labelledby="adoption-title">
+    <h2 id="adoption-title">입양 준비 가이드</h2>
+    <p id="adoption-progress" aria-live="polite"><!--slot:0--> / <!--slot:1--> 완료</p>
+    <progress aria-label="입양 준비 진행률" class="adoption-progress" data-bind="2"></progress>
+    <p class="text-sm">체크한 내용은 이 브라우저에 저장돼요.</p>
+    <!--slot:3-->
+  </article>
+</template>
+
+<template id="fieldset-3">
+  <fieldset class="adoption-check-group" data-bind="0">
+    <legend>
+      <!--slot:1-->
+    </legend>
+    <div class="adoption-checks">
+      <!--slot:2-->
+    </div>
+  </fieldset>
+</template>
+
+<template id="label-4">
+  <label data-bind="0">
+    <input type="checkbox" data-bind="1">
+    <!--slot:2-->
+  </label>
+</template>

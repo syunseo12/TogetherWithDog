@@ -1,0 +1,280 @@
+<template id="option-1">
+  <option data-bind="0">
+    <!--slot:1-->
+  </option>
+</template>
+
+<template id="main-2">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 text-[var(--ink)]">
+    <header class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-4xl font-extrabold">소통하개</h1>
+        <p class="mt-2">사진과 반려생활 이야기를 나누고, 돌봄과 입양에 대해 궁금한 점을 물어보세요.</p>
+      </div>
+      <button type="button" class="project-action gap-2" data-bind="0"><!--slot:1--> 글쓰기</button>
+    </header>
+    <!--slot:2-->
+    <!--slot:3-->
+    <section class="project-card mb-5 grid gap-3 sm:grid-cols-3" aria-label="게시글 필터">
+      <label>카테고리<select class="project-control" data-bind="4">
+          <option value="">전체 카테고리</option>
+          <!--slot:5-->
+        </select></label>
+      <label>부위<select class="project-control" data-bind="6">
+          <option value="">전체 부위</option>
+          <!--slot:7-->
+        </select></label>
+      <label>게시글 검색<input type="search" class="project-control" placeholder="제목, 내용, 작성자" data-bind="8"></label>
+    </section>
+    <!--slot:9-->
+    <!--slot:10-->
+  </main>
+</template>
+
+<template id="section-3">
+  <section class="project-card mb-6" aria-label="게시글 작성">
+    <div class="flex justify-between items-center gap-3 mb-4">
+      <h2 class="text-xl font-bold">
+        <!--slot:0-->
+      </h2>
+      <button type="button" class="underline" data-bind="1">닫기</button>
+    </div>
+    <!--slot:2-->
+  </section>
+</template>
+
+<template id="p-4">
+  <p>로그인 상태를 확인 중이에요.</p>
+</template>
+
+<template id="div-5">
+  <div class="space-y-3">
+    <p>로그인하면 글과 사진을 올릴 수 있어요.</p>
+    <button type="button" class="project-action" data-bind="0">등록하개</button>
+  </div>
+</template>
+
+<template id="p-6">
+  <p>게시판을 불러오는 중이에요.</p>
+</template>
+
+<template id="form-7">
+  <form class="space-y-3" data-bind="0">
+    <label class="block">제목<input class="project-control" maxlength="100" required data-bind="1"></label>
+    <!--slot:2-->
+    <div class="grid sm:grid-cols-2 gap-3">
+      <!--slot:3-->
+      <label>부위 태그<select class="project-control" data-bind="4">
+          <option value="">선택 안 함</option>
+          <!--slot:5-->
+        </select></label>
+    </div>
+    <label class="block">내용<textarea class="project-control" rows="5" maxlength="2000" required data-bind="6"></textarea></label>
+    <!--slot:7-->
+    <!--slot:8-->
+    <label class="flex items-center gap-2"><input type="checkbox" data-bind="9">익명으로 표시</label>
+    <button class="project-action" data-bind="10">
+      <!--slot:11-->
+    </button>
+  </form>
+</template>
+
+<template id="p-8">
+  <p class="text-sm">현재 부위가 지정된 글은 건강·돌봄에, 나머지 글은 일상·사진에 저장돼요.</p>
+</template>
+
+<template id="label-9">
+  <label>카테고리<select class="project-control" data-bind="0">
+      <!--slot:1-->
+    </select></label>
+</template>
+
+<template id="option-10">
+  <option data-bind="0">
+    <!--slot:1-->
+  </option>
+</template>
+
+<template id="label-11">
+  <label class="block">사진 첨부 <span class="text-sm">(선택, 최대 5MB)</span><input class="project-control" type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-bind="0"></label>
+</template>
+
+<template id="label-12">
+  <label class="block">이미지 URL <span class="text-sm">(선택)</span><input class="project-control" type="url" pattern="https?://.+" data-bind="0"></label>
+</template>
+
+<template id="p-13">
+  <p role="alert" class="mb-4 text-red-800">
+    <!--slot:0-->
+  </p>
+</template>
+
+<template id="option-14">
+  <option data-bind="0">
+    <!--slot:1-->
+  </option>
+</template>
+
+<template id="p-15">
+  <p role="alert" class="mb-4">일부 게시글을 불러오지 못했어요. <button type="button" class="underline" data-bind="0">다시 불러오기</button></p>
+</template>
+
+<template id="p-16">
+  <p role="status">게시글을 불러오는 중이에요.</p>
+</template>
+
+<template id="p-17">
+  <p class="project-card">
+    <!--slot:0-->
+  </p>
+</template>
+
+<template id="div-18">
+  <div data-bind="0">
+    <section class="community-feed" aria-label="게시글 피드">
+      <!--slot:1-->
+    </section>
+    <!--slot:2-->
+  </div>
+</template>
+
+<template id="article-19">
+  <article data-bind="0">
+    <button type="button" class="community-post-body" data-bind="1">
+      <span class="community-post-author">
+        <span class="community-avatar" aria-hidden="true">
+          <!--slot:2-->
+        </span>
+        <span>
+          <strong>
+            <!--slot:3-->
+          </strong>
+          <small>
+            <!--slot:4-->
+          </small>
+        </span>
+      </span>
+      <span class="flex flex-wrap items-center gap-2">
+        <span class="project-tag">
+          <!--slot:5-->
+        </span>
+        <!--slot:6-->
+      </span>
+      <!--slot:7-->
+      <span class="whitespace-pre-wrap break-words">
+        <!--slot:8-->
+      </span>
+      <!--slot:9-->
+      <span class="community-reply-label">
+        <!--slot:10-->
+        <!--slot:11-->
+      </span>
+    </button>
+    <!--slot:12-->
+  </article>
+</template>
+
+<template id="span-20">
+  <span class="project-tag">#<!--slot:0--></span>
+</template>
+
+<template id="strong-21">
+  <strong class="text-lg break-words">
+    <!--slot:0-->
+  </strong>
+</template>
+
+<template id="img-22">
+  <img alt="게시글 첨부 사진" loading="lazy" data-bind="0">
+</template>
+
+<template id="div-23">
+  <div class="community-post-actions">
+    <button type="button" data-bind="0">수정</button>
+    <button type="button" data-bind="1">삭제</button>
+  </div>
+</template>
+
+<template id="aside-24">
+  <aside id="community-comments" class="community-comments" aria-labelledby="community-comments-title">
+    <button type="button" title="오른쪽으로 밀어 댓글 닫기" aria-label="댓글 패널 밀기 또는 닫기" data-bind="0">
+      <!--slot:1-->
+    </button>
+    <div class="community-comments-inner">
+      <div class="community-comments-heading">
+        <h2 id="community-comments-title"><!--slot:2--> 댓글</h2>
+        <button type="button" aria-label="댓글 패널 닫기" data-bind="3">
+          <!--slot:4-->
+        </button>
+      </div>
+      <p class="community-comment-context">
+        <!--slot:5-->
+      </p>
+      <!--slot:6-->
+    </div>
+  </aside>
+</template>
+
+<template id="div-25">
+  <div class="border-t pt-3 space-y-3">
+    <!--slot:0-->
+    <!--slot:1-->
+    <!--slot:2-->
+  </div>
+</template>
+
+<template id="p-26">
+  <p>댓글을 불러오는 중이에요.</p>
+</template>
+
+<template id="p-27">
+  <p>아직 댓글이 없어요.</p>
+</template>
+
+<template id="div-28">
+  <div class="break-words" data-bind="0">
+    <p>
+      <strong class="mr-2">
+        <!--slot:1-->
+      </strong>
+      <!--slot:2-->
+    </p>
+    <button type="button" class="text-sm underline" data-bind="3">답글</button>
+    <!--slot:4-->
+  </div>
+</template>
+
+<template id="p-29">
+  <p class="comment-reply" data-bind="0">
+    <strong class="mr-2">
+      <!--slot:1-->
+    </strong>
+    <!--slot:2-->
+  </p>
+</template>
+
+<template id="p-30">
+  <p role="alert" class="text-red-800">
+    <!--slot:0-->
+  </p>
+</template>
+
+<template id="button-31">
+  <button class="underline" data-bind="0">로그인하고 댓글 달기</button>
+</template>
+
+<template id="div-32">
+  <div class="flex items-center justify-between gap-2 text-sm" role="status">
+    <span><!--slot:0-->님에게 답글 작성 중</span>
+    <button type="button" class="underline shrink-0" data-bind="1">취소</button>
+  </div>
+</template>
+
+<template id="form-33">
+  <form class="flex gap-2" data-bind="0">
+    <input class="project-control" maxlength="300" data-bind="1">
+    <button class="project-action shrink-0" data-bind="2">
+      <!--slot:3-->
+    </button>
+  </form>
+</template>
