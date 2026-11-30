@@ -6,6 +6,7 @@ const types = {
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.jpg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
 };
 const assets = {};
 for (const entry of await readdir('dist/client', { recursive: true, withFileTypes: true })) {
