@@ -27,11 +27,15 @@ export default function App() {
         setActiveTab(tab);
         window.scrollTo({ top: 0, behavior: 'instant' });
     };
+    function reloadHome() {
+        if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+        window.location.assign(import.meta.env.BASE_URL);
+    }
     return (view("div-1", [
-    { onClick: () => navigate('about') },
+    { onClick: reloadHome },
     element(PawPrint, { strokeWidth: 1.6, "aria-hidden": "true" }),
     tabs.map((tab) => (view("button-2", [
-    { key: tab.id, onClick: () => navigate(tab.id), "aria-current": activeTab === tab.id ? 'page' : undefined, className: `bookmark ${activeTab === tab.id ? 'is-active' : ''} ${tab.id === 'register' ? 'bookmark-join' : ''}` },
+    { key: tab.id, onClick: tab.id === 'about' ? reloadHome : () => navigate(tab.id), "aria-current": activeTab === tab.id ? 'page' : undefined, className: `bookmark ${activeTab === tab.id ? 'is-active' : ''} ${tab.id === 'register' ? 'bookmark-join' : ''}` },
     tab.label,
 ]))),
     user && (view("div-3", [

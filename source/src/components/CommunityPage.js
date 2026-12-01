@@ -256,12 +256,12 @@ export default function CommunityPage({ initialPart, initialPost, startWriting, 
     { onClick: closeComments },
     element(X, { size: 20, "aria-hidden": "true" }),
     selectedPost.title || selectedPost.content,
-    element(Comments, { key: postKey(selectedPost), post: selectedPost, writable: writable, onRegister: onRegister }),
+    element(Comments, { key: postKey(selectedPost), post: selectedPost, onRegister: onRegister }),
 ]),
 ]),
 ]));
 }
-function Comments({ post, writable, onRegister }) {
+function Comments({ post, onRegister }) {
     const { user, nickname } = useAuth();
     const [comments, setComments] = state(null);
     const [error, setError] = state('');
@@ -289,17 +289,30 @@ function Comments({ post, writable, onRegister }) {
             return;
         setSaving(true);
         setError('');
-        const { data, error } = await supabase.from(table)
-            .insert({ post_id: post.id, nickname: nickname || '함께하개 회원', content: replyTo ? '[reply:' + replyTo.id + ']\n' + content.trim() : content.trim(), ...(writable ? { user_id: user.id } : {}) })
-            .select('id,nickname,content').single();
-        if (error)
-            setError('댓글을 저장하지 못했어요.');
-        else if (data) {
-            setComments((previous) => [...(previous ?? []), data]);
+        const draft = {
+            id: crypto.randomUUID(),
+            post_id: post.id,
+            nickname: nickname || '함께하개 회원',
+            content: replyTo ? '[reply:' + replyTo.id + ']\n' + content.trim() : content.trim(),
+        };
+        setComments((previous) => [...(previous ?? []), { ...draft, pending: true }]);
+        try {
+            let result = await supabase.from(table)
+                .insert({ ...draft, user_id: user.id })
+                .select('id,nickname,content').single();
+            if (result.error?.code === '42703' || result.error?.code === 'PGRST204') {
+                result = await supabase.from(table).insert(draft).select('id,nickname,content').single();
+            }
+            if (result.error || !result.data) throw result.error ?? new Error('Missing saved comment');
+            setComments((previous) => previous.map((comment) => comment.id === draft.id ? result.data : comment));
             setContent('');
             setReplyTo(null);
+        } catch {
+            setComments((previous) => previous.filter((comment) => comment.id !== draft.id));
+            setError(replyTo ? '답글을 저장하지 못했어요. 다시 등록해 주세요.' : '댓글을 저장하지 못했어요. 다시 등록해 주세요.');
+        } finally {
+            setSaving(false);
         }
-        setSaving(false);
     }
     // The existing comment tables share the same text schema. Encode only the
     // parent UUID in the stored text, and resolve it within this post's comments.
@@ -313,7 +326,7 @@ function Comments({ post, writable, onRegister }) {
     comments === null ? view("p-26") : comments.length === 0 && !error ? view("p-27") : roots.map((comment) => view("div-28", [
     { key: comment.id },
     comment.nickname,
-    comment.text,
+    comment.pending ? comment.text + ' · 등록 중…' : comment.text,
     { "aria-label": comment.nickname + ' 댓글에 답글', onClick: () => {
                     if (!user) {
                         onRegister();
@@ -325,7 +338,7 @@ function Comments({ post, writable, onRegister }) {
     entries.filter((reply) => reply.parent === comment.id && !rootIds.has(reply.id)).map((reply) => view("p-29", [
     { key: reply.id },
     reply.nickname,
-    reply.text,
+    reply.pending ? reply.text + ' · 등록 중…' : reply.text,
 ])),
 ])),
     error && view("p-30", [
